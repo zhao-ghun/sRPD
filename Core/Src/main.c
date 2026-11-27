@@ -35,6 +35,7 @@
 #include "key.h"
 #include "radar.h"
 #include "oled.h"
+#include "mpu6050.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -113,6 +114,7 @@ int main(void)
   Servo_Init(); // 初始化舵机
   Buzzer_Init(); // 初始化蜂鸣器
   Vl53l0x_Init(); // 初始化Vl53l0x
+  MPU6050_Init(); // 初始化MPU6050
   Radar_Init(); // 初始化雷达
   uint8_t mode = 0; // 初始化雷达模式
   /* USER CODE END 2 */
@@ -123,19 +125,24 @@ int main(void)
   {
     if (mode == 0){
       if (Radar_Scan()){
-        mode = 1; // 扫描中按键切到跟踪
+        mode = 1;          // 扫描 → 跟踪
+        Buzzer_Off();
+      }
+    } else if (mode == 1){
+      if (Radar_Track()) {
+        mode = 2;          // 跟踪 → MPU6050
         Buzzer_Off();
       }
     } else {
-      if (Radar_Track()) {
-        mode = 0; // 跟踪中按键切回扫描
+      if (MPU_Run()){
+        mode = 0;          // MPU6050 → 扫描
         Buzzer_Off();
       }
     }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    }
+  }
   /* USER CODE END 3 */
 }
 

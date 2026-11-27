@@ -12,7 +12,7 @@ void Servo_Angle(uint8_t angle) {
 
     if (angle > 180) angle = 180;
     
-    uint16_t ccr = (arr + 1) * ((float)angle / 1800.0f + 0.025f);
+    uint16_t ccr = (arr + 1) * ((float)(180 - angle) / 1800.0f + 0.025f);
 
     __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, ccr);
 }

@@ -55,6 +55,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/buzzer.c
     Core/Src/key.c
     Core/Src/radar.c
+    Core/Src/mpu6050.c 
 )
 
 # Add include paths
